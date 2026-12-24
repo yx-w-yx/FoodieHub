@@ -1,6 +1,5 @@
 package com.laioffer.onlineorder.entity;
 
-
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Table;
 
@@ -12,6 +11,7 @@ public record MenuItemEntity(
         String name,
         String description,
         Double price,
-        String imageUrl
+        String imageUrl,
+        Integer stock
 ) {
 }

@@ -1,0 +1,76 @@
+docker : time="2026-12-23T06:04:18Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/res
+taurants/menu\": dial: i/o timeout"
+所在位置 行:4 字符: 5
++     docker run --rm -v "${PWD}\performance\k6:/scripts:ro" grafana/k6 ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (time="2026-12-2...l: i/o timeout":String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+time="2026-12-23T06:04:19Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/restaurants/
+menu\": dial: i/o timeout"
+time="2026-12-23T06:04:19Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/restaurants/
+menu\": dial: i/o timeout"
+time="2026-12-23T06:04:19Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/restaurants/
+menu\": dial: i/o timeout"
+time="2026-12-23T06:04:19Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/restaurants/
+menu\": dial: i/o timeout"
+time="2026-12-23T06:04:19Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/restaurants/
+menu\": dial: i/o timeout"
+time="2026-12-23T06:04:19Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/restaurants/
+menu\": dial: i/o timeout"
+time="2026-12-23T06:04:19Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/restaurants/
+menu\": dial: i/o timeout"
+time="2026-12-23T06:04:19Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/restaurants/
+menu\": dial: i/o timeout"
+time="2026-12-23T06:04:19Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/restaurants/
+menu\": dial: i/o timeout"
+time="2026-12-23T06:04:19Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/restaurants/
+menu\": dial: i/o timeout"
+time="2026-12-23T06:04:19Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8080/restaurants/
+menu\": dial: i/o timeout"
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=99.94%
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.05%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 47064  356.879308/s
+    checks_succeeded...: 99.94% 47040 out of 47064
+    checks_failed......: 0.05%  24 out of 47064
+
+    ✗ restaurants status is 200
+      ↳  99% — ✓ 11754 / ✗ 12
+    ✗ restaurant data is valid
+      ↳  99% — ✓ 11754 / ✗ 12
+    ✓ menu status is 200
+    ✓ menu data is valid
+
+    CUSTOM
+    menu_duration..................: avg=2.51ms min=726.64µs med=1.69ms max=46.85ms p(90)=4.43ms p(95)=6.6ms   p(99)=15.35ms
+    restaurants_duration...........: avg=4.24ms min=0s       med=2.74ms max=66.23ms p(90)=6.69ms p(95)=10.52ms p(99)=36.03ms
+
+    HTTP
+    http_req_duration..............: avg=3.37ms min=0s       med=2.18ms max=66.23ms p(90)=5.62ms p(95)=8.59ms  p(99)=26.01ms
+      { expected_response:true }...: avg=3.37ms min=726.64µs med=2.18ms max=66.23ms p(90)=5.62ms p(95)=8.59ms  p(99)=26.01ms
+    http_req_failed................: 0.05%  12 out of 23532
+    http_reqs......................: 23532  178.439654/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.03s  min=1s       med=1s     max=31.01s  p(90)=1.01s  p(95)=1.01s   p(99)=1.05s  
+    iterations.....................: 11766  89.219827/s
+    vus............................: 12     min=12          max=100
+    vus_max........................: 100    min=100         max=100
+
+    NETWORK
+    data_received..................: 197 MB 1.5 MB/s
+    data_sent......................: 2.3 MB 17 kB/s
+
+
+

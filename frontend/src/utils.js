@@ -34,7 +34,7 @@ export const signup = (data) => {
 export const getMenus = (restId) => {
   return fetch(`/restaurant/${restId}/menu`).then((response) => {
     if (response.status < 200 || response.status >= 300) {
-      throw Error("failed to login");
+      throw Error("Failed to load menu");
     }
 
     return response.json();
@@ -61,16 +61,20 @@ export const getCart = () => {
   });
 };
 
-export const checkout = () => {
+export const checkout = (idempotencyKey) => {
   return fetch("/cart/checkout", {
     method: "POST",
     headers: {
-      "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey,
     },
+    credentials: "same-origin",
   }).then((response) => {
-    if (response.status < 200 || response.status >= 300) {
-      throw Error("Fail to checkout");
+    if (!response.ok) {
+      const error = new Error("Failed to checkout");
+      error.status = response.status;
+      throw error;
     }
+    return response.json();
   });
 };
 
@@ -90,4 +94,81 @@ export const addItemToCart = (itemId) => {
       throw Error("Fail to add menu item to shopping cart");
     }
   });
+};
+
+export const updateCartItemQuantity = async (itemId, quantity) => {
+  const response = await fetch(`/cart/items/${itemId}`, {
+    method: "PATCH",
+    headers: {"Content-Type": "application/json",
+    },
+    credentials: "same-origin",
+    body: JSON.stringify({
+      quantity,
+    }),
+  });
+
+  if(!response.ok) {
+    const error = new Error("Failed to update item quantity");
+    error.status = response.status;
+    throw error;
+  }
+};
+
+export const removeCartItem = async (itemId) => {
+  const response = await fetch(`/cart/items/${itemId}`, {
+    method: "DELETE",
+    credentials: "same-origin",
+  });
+
+  if(!response.ok) {
+    const error = new Error("Failed to remove cart item");
+    error.status = response.status;
+    throw error;
+  }
+};
+
+// Get order history
+export const getOrders = async () => {
+  const response = await fetch("/orders", {
+    method: "GET",
+    credentials: "same-origin",
+  });
+
+  if (!response.ok) {
+    const error = new Error("Failed to load orders");
+    error.status = response.status;
+    throw error;
+  }
+
+  return response.json();
+};
+
+
+// Get order details
+export const getOrderDetails = async (orderId) => {
+  const response = await fetch(`/orders/${orderId}`, {
+    method: "GET",
+    credentials: "same-origin",
+  });
+
+  if (!response.ok) {
+    const error = new Error("Failed to load order details");
+    error.status = response.status;
+    throw error;
+  }
+
+  return response.json();
+};
+
+
+// Logout
+export const logout = async () => {
+  const response = await fetch("/logout", {
+    method: "POST",
+    credentials: "same-origin",
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to log out");
+  }
 };

@@ -1,0 +1,11 @@
+spring:
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=60s
+
+logging:
+  level:
+    org.apache.coyote.http11.Http11InputBuffer: WARN
+    org.springframework.jdbc.datasource.init: WARN
+    org.springframework.jdbc.core: WARN

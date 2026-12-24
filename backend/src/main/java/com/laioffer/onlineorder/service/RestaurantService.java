@@ -33,8 +33,9 @@ public class RestaurantService {
     }
 
 
-    @Cacheable("restaurants")
+    @Cacheable(cacheNames = "restaurants", sync = true)
     public List<RestaurantDto> getRestaurants() {
+
         List<RestaurantEntity> restaurantEntities = restaurantRepository.findAll();
         List<MenuItemEntity> menuItemEntities = menuItemRepository.findAll();
         Map<Long, List<MenuItemDto>> groupedMenuItems = new HashMap<>();

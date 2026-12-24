@@ -1,0 +1,19 @@
+spring:
+  cache:
+    type: none
+
+  sql:
+    init:
+      mode: never
+
+  data:
+    redis:
+      repositories:
+        enabled: false
+
+logging:
+  level:
+    org.apache.coyote.http11.Http11InputBuffer: WARN
+    org.springframework.jdbc.datasource.init: WARN
+    org.springframework.jdbc.core: WARN
+    org.testcontainers: INFO

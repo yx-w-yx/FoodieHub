@@ -1,0 +1,44 @@
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 47300   390.89222/s
+    checks_succeeded...: 100.00% 47300 out of 47300
+    checks_failed......: 0.00%   0 out of 47300
+
+    ✓ restaurants status is 200
+    ✓ restaurant data is valid
+    ✓ menu status is 200
+    ✓ menu data is valid
+
+    CUSTOM
+    menu_duration..................: avg=5.19ms  min=235.71µs med=4.06ms  max=82.47ms  p(90)=8.4ms   p(95)=12.05ms p(99)=24.59ms
+    restaurants_duration...........: avg=12.52ms min=3.34ms   med=10.58ms max=136.57ms p(90)=19.45ms p(95)=25.55ms p(99)=50.31ms
+
+    HTTP
+    http_req_duration..............: avg=8.85ms  min=235.71µs med=6.5ms   max=136.57ms p(90)=16.33ms p(95)=20.61ms p(99)=37.44ms
+      { expected_response:true }...: avg=8.85ms  min=235.71µs med=6.5ms   max=136.57ms p(90)=16.33ms p(95)=20.61ms p(99)=37.44ms
+    http_req_failed................: 0.00%  0 out of 23650
+    http_reqs......................: 23650  195.44611/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.01s   min=1s       med=1.01s   max=1.17s    p(90)=1.02s   p(95)=1.03s   p(99)=1.07s  
+    iterations.....................: 11825  97.723055/s
+    vus............................: 10     min=10         max=100
+    vus_max........................: 100    min=100        max=100
+
+    NETWORK
+    data_received..................: 201 MB 1.7 MB/s
+    data_sent......................: 2.3 MB 19 kB/s
+
+
+

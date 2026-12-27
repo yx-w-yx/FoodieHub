@@ -1,0 +1,40 @@
+# Git
+.git
+.github
+.gitignore
+
+# IDE
+.idea
+.vscode
+*.iml
+
+# Frontend
+frontend/node_modules
+frontend/build
+frontend/coverage
+
+# Backend
+backend/.gradle
+backend/build
+backend/bin
+backend/out
+backend/src/main/resources/public
+
+# Performance testing
+performance
+
+# Environment variables
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Logs
+*.log
+
+# Documentation
+*.md
+
+# Operating system
+.DS_Store
+Thumbs.db
